@@ -12,14 +12,14 @@
 
 1. **Yêu cầu:** Visual Studio 2022 17.8+ (có .NET 8 SDK). SQL Server LocalDB có sẵn khi cài Visual Studio.
 2. Mở **`ShopBanGiay.sln`** → bấm **F5**.
-3. Trình duyệt tự mở `http://localhost:5247` — database `ShopBanGiayDb` được **tự tạo + tự seed** lần đầu chạy:
+3. Trình duyệt tự mở `https://localhost:7187` — database `ShopBanGiayDb` được **tự tạo + tự seed** lần đầu chạy:
 
 | Dữ liệu tự sinh | Số lượng |
 | --- | --- |
 | Danh mục | 8 |
 | Sản phẩm (+144 ảnh thật trong `wwwroot`) | 18 |
 | Tài khoản demo | 2 (admin + khách hàng) |
-| Đơn hàng mẫu | 1 |
+| Đơn hàng mẫu | 3 |
 
 ### Tài khoản demo
 
@@ -86,4 +86,3 @@ ShopBanGiay/
 
 ---
 
-*Chạy thử đã kiểm chứng: build 0 lỗi / 0 cảnh báo, toàn bộ route chính + luồng giỏ hàng hoạt động, tiếng Việt hiển thị chuẩn.*
