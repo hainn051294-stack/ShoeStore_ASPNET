@@ -33,18 +33,24 @@ public class ProductController : Controller
         if (!string.IsNullOrWhiteSpace(gender) && (gender == "Nam" || gender == "Nữ"))
             query = query.Where(p => p.Gender == gender);
 
+        // Luu y: DisplayPrice la [NotMapped] (tinh tu SalePrice/Price trong C#) nen khong the
+        // dung truc tiep trong OrderBy/Where — phai viet bieu thuc de EF Core dich ra SQL
         if (minPrice.HasValue)
-            query = query.Where(p => p.DisplayPrice >= minPrice.Value);
+            query = query.Where(p =>
+                (p.SalePrice.HasValue && p.SalePrice > 0 && p.SalePrice < p.Price ? p.SalePrice : p.Price) >= minPrice.Value);
 
         if (maxPrice.HasValue)
-            query = query.Where(p => p.DisplayPrice <= maxPrice.Value);
+            query = query.Where(p =>
+                (p.SalePrice.HasValue && p.SalePrice > 0 && p.SalePrice < p.Price ? p.SalePrice : p.Price) <= maxPrice.Value);
 
         query = sortOrder switch
         {
             "name_asc" => query.OrderBy(p => p.Name),
             "name_desc" => query.OrderByDescending(p => p.Name),
-            "price_asc" => query.OrderBy(p => p.DisplayPrice),
-            "price_desc" => query.OrderByDescending(p => p.DisplayPrice),
+            "price_asc" => query.OrderBy(p =>
+                p.SalePrice.HasValue && p.SalePrice > 0 && p.SalePrice < p.Price ? p.SalePrice.Value : p.Price),
+            "price_desc" => query.OrderByDescending(p =>
+                p.SalePrice.HasValue && p.SalePrice > 0 && p.SalePrice < p.Price ? p.SalePrice.Value : p.Price),
             "newest" => query.OrderByDescending(p => p.CreatedAt),
             _ => query.OrderBy(p => p.Name)
         };
